@@ -1,0 +1,20 @@
+================================================================================
+SUBMISSION: GitHub repository link (copy the line below into your portal)
+================================================================================
+
+Repository URL: https://github.com/YOUR_USERNAME/YOUR_REPO_NAME
+
+Instructions:
+1. Create a new repository on GitHub (public, or private if your institution allows).
+2. Do NOT commit secrets: keep .env out of git (use .env.example only if you provide sample keys).
+3. From your project root (ResumeAnalyzer folder), run:
+   git init
+   git add .
+   git commit -m "Initial commit: AI Resume Analyzer"
+   git branch -M main
+   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+   git push -u origin main
+4. Replace YOUR_USERNAME and YOUR_REPO_NAME above with your real values.
+5. Paste the final https://github.com/... URL into your submission form.
+
+================================================================================

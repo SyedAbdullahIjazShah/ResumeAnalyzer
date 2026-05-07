@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Test Cases — AI Resume Analyzer</title>
+  <style>
+    :root {
+      --border: #333;
+      --head: #1a365d;
+      --muted: #4a5568;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+      color: #1a202c;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    h1 { font-size: 1.6rem; color: var(--head); margin-top: 0; }
+    h2 { font-size: 1.15rem; color: var(--head); margin-top: 2rem; border-bottom: 2px solid var(--head); padding-bottom: 6px; }
+    h3 { font-size: 1rem; margin-top: 1.25rem; }
+    p, li { color: var(--muted); }
+    .cover-table, .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 10pt;
+    }
+    .cover-table th, .cover-table td,
+    .data-table th, .data-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+    .data-table th {
+      background: #edf2f7;
+      font-weight: 600;
+    }
+    .data-table td:nth-child(8), .data-table td:nth-child(9) {
+      min-width: 70px;
+    }
+    .note {
+      background: #f7fafc;
+      border-left: 4px solid var(--head);
+      padding: 12px 16px;
+      margin: 16px 0;
+      font-size: 10pt;
+    }
+    @media print {
+      body { padding: 12px; max-width: none; }
+      h2 { page-break-after: avoid; }
+      .data-table { page-break-inside: auto; }
+      .data-table tr { page-break-inside: avoid; }
+      .note { background: #f7fafc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .data-table th { background: #edf2f7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Test Cases — AI Resume Analyzer</h1>
+  <p><strong>Document version:</strong> 1.0 &nbsp;|&nbsp; <strong>Stack:</strong> Next.js + FastAPI + PostgreSQL</p>
+
+  <div class="note">
+    <strong>Export to PDF:</strong> Open this file in <strong>Chrome</strong> or <strong>Edge</strong> → press <strong>Ctrl+P</strong> → choose <strong>Save as PDF</strong> → save as <code>TEST_CASES_DOCUMENT.pdf</code>.
+    Fill the cover sheet table before printing. Add your <strong>GitHub repository URL</strong> in the cover sheet or in your separate submission form.
+  </div>
+
+  <h2>Cover sheet</h2>
+  <table class="cover-table">
+    <tr><th style="width:28%">Field</th><th>Value</th></tr>
+    <tr><td>Student / Team name</td><td>&nbsp;</td></tr>
+    <tr><td>ID / Roll (if applicable)</td><td>&nbsp;</td></tr>
+    <tr><td>Submission date</td><td>&nbsp;</td></tr>
+    <tr><td><strong>GitHub repository URL</strong></td><td>&nbsp;</td></tr>
+    <tr><td>Course / Assessor</td><td>&nbsp;</td></tr>
+  </table>
+
+  <h2>1. Scope and references</h2>
+  <table class="cover-table">
+    <tr><th>Item</th><th>Description</th></tr>
+    <tr><td>System under test</td><td>Resume upload, job description intake, JWT auth, scoring pipeline, analysis persistence</td></tr>
+    <tr><td>API base (local)</td><td>http://127.0.0.1:8000</td></tr>
+    <tr><td>Frontend (local)</td><td>http://127.0.0.1:3000 or http://localhost:3000</td></tr>
+    <tr><td>API prefix</td><td>/api/v1</td></tr>
+    <tr><td>Automated tests</td><td><code>ai_resume/backend/tests/</code> (pytest); <code>frontend/src/app/page.test.tsx</code> (Vitest)</td></tr>
+  </table>
+
+  <h2>2. Environment prerequisites</h2>
+  <table class="cover-table">
+    <tr><th>ID</th><th>Precondition</th></tr>
+    <tr><td>PRE-01</td><td>PostgreSQL running; database created per project setup guide</td></tr>
+    <tr><td>PRE-02</td><td>Backend <code>.env</code>: valid <code>DATABASE_URL</code>, <code>SECRET_KEY</code>, <code>CORS_ORIGINS</code></td></tr>
+    <tr><td>PRE-03</td><td>Backend deps installed; <code>alembic upgrade head</code> applied</td></tr>
+    <tr><td>PRE-04</td><td>Frontend <code>.env.local</code>: <code>NEXT_PUBLIC_API_URL</code> matches backend</td></tr>
+    <tr><td>PRE-05</td><td>Frontend <code>npm install</code> completed</td></tr>
+  </table>
+
+  <h2>3. Backend API — functional test cases</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>TC ID</th><th>Module</th><th>Scenario</th><th>Prio</th><th>Preconditions</th><th>Steps</th><th>Expected</th><th>Actual</th><th>P/F</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>TC-BE-001</td><td>Health</td><td>Root liveness</td><td>High</td><td>Backend running</td><td>GET /</td><td>200; message contains AI Resume Analyzer</td><td></td><td></td></tr>
+      <tr><td>TC-BE-002</td><td>Health</td><td>Health check</td><td>High</td><td>Backend running</td><td>GET /health</td><td>200; status ok</td><td></td><td></td></tr>
+      <tr><td>TC-BE-003</td><td>Health</td><td>DB connectivity</td><td>High</td><td>DB up</td><td>GET /health/db</td><td>200; database connected</td><td></td><td></td></tr>
+      <tr><td>TC-BE-004</td><td>Auth</td><td>Register</td><td>High</td><td>Unique email</td><td>POST /api/v1/auth/register JSON email, password (≥8), full_name</td><td>201; access_token + user</td><td></td><td></td></tr>
+      <tr><td>TC-BE-005</td><td>Auth</td><td>Duplicate email</td><td>High</td><td>Email exists</td><td>Repeat register same email</td><td>400; already exists</td><td></td><td></td></tr>
+      <tr><td>TC-BE-006</td><td>Auth</td><td>Login OK</td><td>High</td><td>User exists</td><td>POST /api/v1/auth/login</td><td>200; access_token</td><td></td><td></td></tr>
+      <tr><td>TC-BE-007</td><td>Auth</td><td>Wrong password</td><td>High</td><td>User exists</td><td>POST login bad password</td><td>401</td><td></td><td></td></tr>
+      <tr><td>TC-BE-008</td><td>Auth</td><td>No token</td><td>High</td><td>—</td><td>GET /api/v1/analyses without Authorization</td><td>401</td><td></td><td></td></tr>
+      <tr><td>TC-BE-009</td><td>Analyses</td><td>Draft JD</td><td>High</td><td>JWT</td><td>POST /api/v1/analyses/draft + job_description</td><td>201; pending; jd_source_type text</td><td></td><td></td></tr>
+      <tr><td>TC-BE-010</td><td>Analyses</td><td>List</td><td>High</td><td>JWT</td><td>GET /api/v1/analyses</td><td>200; array contains analyses</td><td></td><td></td></tr>
+      <tr><td>TC-BE-011</td><td>Analyses</td><td>TXT + JD analyze</td><td>High</td><td>JWT</td><td>POST /api/v1/analyses multipart resume + job_description</td><td>201; completed or failed; if completed score + resume_text</td><td></td><td></td></tr>
+      <tr><td>TC-BE-012</td><td>Analyses</td><td>Get by id</td><td>Med</td><td>JWT, valid id</td><td>GET /api/v1/analyses/{id}</td><td>200; owned row</td><td></td><td></td></tr>
+      <tr><td>TC-BE-013</td><td>Analyses</td><td>Foreign id</td><td>Med</td><td>JWT</td><td>GET random unowned UUID</td><td>404</td><td></td><td></td></tr>
+      <tr><td>TC-BE-014</td><td>Scoring</td><td>Stub unit</td><td>Med</td><td>pytest</td><td>Run test_scoring</td><td>Scores bounded; engine stub</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Frontend — functional test cases</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>TC ID</th><th>Module</th><th>Scenario</th><th>Prio</th><th>Preconditions</th><th>Steps</th><th>Expected</th><th>Actual</th><th>P/F</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>TC-FE-001</td><td>Landing</td><td>Home</td><td>High</td><td>Dev server</td><td>Open /</td><td>Title; dashboard + auth links</td><td></td><td></td></tr>
+      <tr><td>TC-FE-002</td><td>Auth</td><td>Register</td><td>High</td><td>API up</td><td>/auth register</td><td>Success path; token stored</td><td></td><td></td></tr>
+      <tr><td>TC-FE-003</td><td>Auth</td><td>Login</td><td>High</td><td>User exists</td><td>/auth login</td><td>Dashboard reachable</td><td></td><td></td></tr>
+      <tr><td>TC-FE-004</td><td>Dashboard</td><td>Guard</td><td>High</td><td>No token</td><td>Open /dashboard</td><td>Redirect /auth</td><td></td><td></td></tr>
+      <tr><td>TC-FE-005</td><td>Dashboard</td><td>Analyze</td><td>High</td><td>Logged in</td><td>JD + file; submit</td><td>Result or clear error</td><td></td><td></td></tr>
+      <tr><td>TC-FE-006</td><td>Dashboard</td><td>Logout</td><td>Med</td><td>Logged in</td><td>Logout</td><td>Session cleared</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Integration and non-functional</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>TC ID</th><th>Module</th><th>Scenario</th><th>Steps</th><th>Expected</th><th>Actual</th><th>P/F</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>TC-IN-001</td><td>CORS</td><td>Browser to API</td><td>fetch /health from frontend origin</td><td>No CORS error; 200</td><td></td><td></td></tr>
+      <tr><td>TC-NF-001</td><td>Security</td><td>No password leak</td><td>Inspect register response JSON</td><td>No password fields</td><td></td><td></td></tr>
+      <tr><td>TC-NF-002</td><td>Docs</td><td>OpenAPI</td><td>Open /docs</td><td>Swagger UI loads</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. Negative test cases</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>TC ID</th><th>Scenario</th><th>Steps</th><th>Expected</th><th>Actual</th><th>P/F</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>TC-NEG-001</td><td>Invalid JSON register</td><td>Malformed POST body</td><td>422</td><td></td><td></td></tr>
+      <tr><td>TC-NEG-002</td><td>Short password</td><td>Password &lt; 8 chars</td><td>422</td><td></td><td></td></tr>
+      <tr><td>TC-NEG-003</td><td>Missing JD and URL</td><td>Multipart only resume</td><td>400</td><td></td><td></td></tr>
+      <tr><td>TC-NEG-004</td><td>Bad JWT</td><td>Invalid Bearer token</td><td>401</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>7. Traceability — automated tests</h2>
+  <table class="cover-table">
+    <tr><th>Automated</th><th>Manual TC IDs</th></tr>
+    <tr><td>tests/test_health.py</td><td>TC-BE-001 — TC-BE-003</td></tr>
+    <tr><td>tests/test_auth.py</td><td>TC-BE-004 — TC-BE-007</td></tr>
+    <tr><td>tests/test_analyses.py</td><td>TC-BE-008 — TC-BE-011</td></tr>
+    <tr><td>tests/test_scoring.py</td><td>TC-BE-014</td></tr>
+    <tr><td>frontend page.test.tsx</td><td>TC-FE-001 (partial)</td></tr>
+  </table>
+
+  <h2>8. Sign-off</h2>
+  <table class="cover-table">
+    <tr><th>Role</th><th>Name</th><th>Signature</th><th>Date</th></tr>
+    <tr><td>Prepared by</td><td></td><td></td><td></td></tr>
+    <tr><td>Reviewed by</td><td></td><td></td><td></td></tr>
+  </table>
+
+  <p style="margin-top:2rem;font-size:10pt;color:#718096;">End of document — AI Resume Analyzer test specification.</p>
+
+</body>
+</html>
